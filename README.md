@@ -1,36 +1,128 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SwiftTill - Business Payment PWA
 
-## Getting Started
+A minimal mobile Progressive Web App (PWA) for businesses using the Rapyd Money Stablecoin API. SwiftTill enables businesses to manage employee payments, handle payroll, and process LZAR stablecoin transactions.
 
-First, run the development server:
+## Features
+
+### 👨‍💼 Business Owner Features
+- **Dashboard**: Float balance, pending transactions, staff count, activity overview
+- **Staff Management**: View, add, and remove employees
+- **Payments**: Single employee payments and bulk payroll
+- **Business Tools**: Mint tokens, transaction history, settings
+
+### 👨‍💻 Employee Features
+- **Wallet Dashboard**: LZAR balance, recent transactions, payment requests
+- **Receive Payments**: QR codes, payment identifiers, request payments
+- **Send Payments**: Transfer to colleagues, pay charges, scan QR codes
+- **Profile**: Personal info, bank account, notification settings
+
+## Authentication
+
+SwiftTill uses email-based authentication:
+
+1. Users enter their email address to sign in
+2. If the user doesn't exist, a new account is created automatically
+3. The system uses an API key (configured in environment) for user creation
+4. User sessions are stored locally for seamless access
+
+## Setup
+
+### 1. Install Dependencies
+
+```bash
+npm install
+# or
+pnpm install
+```
+
+### 2. Environment Configuration
+
+Create a `.env.local` file in the root directory:
+
+```env
+# API Configuration (Public - safe to expose)
+NEXT_PUBLIC_API_URL=https://seal-app-qp9cc.ondigitalocean.app/api/v1
+
+# API Configuration (Private - server-side only)
+API_URL=https://seal-app-qp9cc.ondigitalocean.app/api/v1
+API_KEY=your_api_key_here
+```
+
+### 3. Run Development Server
 
 ```bash
 npm run dev
 # or
-yarn dev
-# or
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## PWA Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Installable**: Add to home screen on mobile devices
+- **Offline Support**: Basic offline functionality with service worker
+- **Push Notifications**: Real-time payment alerts
+- **Responsive Design**: Optimized for mobile devices
 
-## Learn More
+## API Integration
 
-To learn more about Next.js, take a look at the following resources:
+The app integrates with the Rapyd Money Stablecoin API:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **User Management**: Create and manage users with email authentication
+- **Token Operations**: Mint, transfer, and redeem LZAR stablecoins
+- **Staff Management**: Assign employees to businesses
+- **Transaction History**: Track all payment activities
+- **Bank Integration**: Link bank accounts for withdrawals
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+app/
+├── components/
+│   ├── ui/           # Reusable UI components
+│   └── layout/       # Layout components
+├── dashboard/        # Business owner dashboard
+├── wallet/          # Employee wallet
+├── payments/        # Payment management
+├── staff/           # Staff management
+├── profile/         # User profile
+├── login/           # Authentication
+└── lib/             # Utilities and API helpers
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Technologies Used
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Next.js 15**: React framework with App Router
+- **TypeScript**: Type-safe development
+- **Tailwind CSS**: Utility-first styling
+- **Lucide React**: Icon library
+- **QR Code**: Payment QR code generation
+- **PWA**: Progressive Web App features
+
+## Deployment
+
+The app can be deployed to any platform that supports Next.js:
+
+- **Vercel**: Recommended for easy deployment
+- **Netlify**: Alternative hosting option
+- **Self-hosted**: Deploy to your own server
+
+## Security
+
+- API key is stored securely on the server-side only (not exposed to client)
+- User sessions are managed locally
+- All API requests are authenticated through server-side API routes
+- HTTPS required for PWA features
+- Private environment variables are never bundled with client code
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
